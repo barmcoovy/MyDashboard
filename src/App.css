@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=SN+Pro:ital,wght@0,200..900;1,200..900&display=swap");
+
+:root {
+  /* 🎨 Colors */
+  --background-color: #f7f8f7;
+  --card-bg: #ffffff;
+
+  --primary-color: #0f3d2e; /* brand / actions */
+  --accent-color: #c9a24d; /* highlights */
+
+  --primary-text: #1f2933;
+  --secondary-text: #6b7280;
+  --muted-text: #9ca3af;
+
+  --border-color: #e4e7e4;
+
+  /* 🖋 Font */
+  --font-family: "SN Pro", sans-serif;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--primary-text);
+  font-family: var(--font-family);
+}
+
+/* Layout */
+#root {
+  width: 100%;
+  display: flex;
+}
+
+/* 🧱 Common UI helpers (use everywhere) */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.text-secondary {
+  color: var(--secondary-text);
+}
+
+.text-muted {
+  color: var(--muted-text);
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.border-default {
+  border-color: var(--border-color);
+}

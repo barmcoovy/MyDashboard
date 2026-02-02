@@ -1,0 +1,26 @@
+.main-menu {
+  width: 95%;
+  height: 100vh;
+  padding: 20px;
+}
+.main-menu-content {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.main-menu-item {
+  width: 20%;
+  aspect-ratio: 1/1;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #173802;
+  color: #fff;
+}
+
+.chart {
+  width: 100%;
+  min-height: 320px;
+}

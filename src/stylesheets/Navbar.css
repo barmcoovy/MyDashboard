@@ -1,0 +1,13 @@
+.navbar {
+  width: 5%;
+  height: auto;
+  background-color: #fff;
+  box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.3);
+}
+.icon {
+  transition: all 0.3s ease;
+  &:hover {
+    color: #000;
+    transform: scale(1.1);
+  }
+}
