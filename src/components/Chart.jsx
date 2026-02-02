@@ -1,30 +1,41 @@
-import React, { useRef, useEffect } from "react";
+import React from "react";
 import {
   Chart as ChartJS,
   CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
-  BarElement,
   Title,
   Tooltip,
   Legend,
   Filler,
 } from "chart.js";
+import { Line } from "react-chartjs-2";
 
 ChartJS.register(
   CategoryScale,
   LinearScale,
   PointElement,
   LineElement,
-  BarElement,
   Title,
   Tooltip,
   Legend,
   Filler
 );
 
-const placeholderData = {
+const options = {
+  responsive: true,
+  maintainAspectRatio: false,
+  plugins: {
+    legend: { position: "top" },
+    title: { display: true, text: "Dashboard Overview" },
+  },
+  scales: {
+    y: { beginAtZero: true },
+  },
+};
+
+const data = {
   labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul"],
   datasets: [
     {
@@ -46,62 +57,10 @@ const placeholderData = {
   ],
 };
 
-const chartOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: {
-      position: "top",
-    },
-    title: {
-      display: true,
-      text: "Dashboard Overview",
-    },
-  },
-  scales: {
-    y: {
-      beginAtZero: true,
-    },
-  },
-};
-
 const Chart = () => {
-  const canvasRef = useRef(null);
-  const chartRef = useRef(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    // Destroy existing chart (handles React Strict Mode double-mount)
-    if (chartRef.current) {
-      chartRef.current.destroy();
-      chartRef.current = null;
-    }
-
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    chartRef.current = new ChartJS(ctx, {
-      type: "line",
-      data: placeholderData,
-      options: chartOptions,
-    });
-
-    return () => {
-      if (chartRef.current) {
-        chartRef.current.destroy();
-        chartRef.current = null;
-      }
-    };
-  }, []);
-
   return (
-    <div
-      className="chart-container"
-      style={{ width: "100%", minHeight: "320px", padding: "1rem" }}
-    >
-      <canvas ref={canvasRef} />
+    <div style={{ width: "100%", height: "320px" }}>
+      <Line data={data} options={options} />
     </div>
   );
 };
