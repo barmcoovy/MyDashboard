@@ -1,7 +1,6 @@
 import React, { useRef, useEffect } from "react";
 import {
   Chart as ChartJS,
-  LineController,
   CategoryScale,
   LinearScale,
   PointElement,
@@ -14,7 +13,6 @@ import {
 } from "chart.js";
 
 ChartJS.register(
-  LineController,
   CategoryScale,
   LinearScale,
   PointElement,
@@ -70,13 +68,12 @@ const chartOptions = {
 const Chart = () => {
   const canvasRef = useRef(null);
   const chartRef = useRef(null);
-  // New key per mount so Strict Mode remount gets a fresh canvas (avoids "canvas already in use")
-  const canvasKey = useRef("chart-" + Math.random().toString(36).slice(2));
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // Destroy existing chart (handles React Strict Mode double-mount)
     if (chartRef.current) {
       chartRef.current.destroy();
       chartRef.current = null;
@@ -104,7 +101,7 @@ const Chart = () => {
       className="chart-container"
       style={{ width: "100%", minHeight: "320px", padding: "1rem" }}
     >
-      <canvas key={canvasKey.current} ref={canvasRef} />
+      <canvas ref={canvasRef} />
     </div>
   );
 };
